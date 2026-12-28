@@ -42,14 +42,14 @@ class GrammarTest {
     val parsed = parse(
       TreeSitterGrammar.Kotlin,
       """
-        |@Stable
-        |public fun interface Alignment {
-        |  public fun align(size: Int): Int
-        |
-        |  public companion object {
-        |    public val Start: Alignment = BiasAlignment(-1f)
-        |  }
-        |}
+      |@Stable
+      |public fun interface Alignment {
+      |  public fun align(size: Int): Int
+      |
+      |  public companion object {
+      |    public val Start: Alignment = BiasAlignment(-1f)
+      |  }
+      |}
       """.trimMargin(),
     )
 
@@ -64,12 +64,12 @@ class GrammarTest {
     val parsed = parse(
       TreeSitterGrammar.Kotlin,
       """
-        |@OptIn(ExperimentalApi::class)
-        |private val Alignment.isStart
-        |  get() = this == Alignment.Start
-        |
-        |private val Long.firstBit
-        |  inline get() = countTrailingZeroBits()
+      |@OptIn(ExperimentalApi::class)
+      |private val Alignment.isStart
+      |  get() = this == Alignment.Start
+      |
+      |private val Long.firstBit
+      |  inline get() = countTrailingZeroBits()
       """.trimMargin(),
     )
 
@@ -84,13 +84,13 @@ class GrammarTest {
     val parsed = parse(
       TreeSitterGrammar.Kotlin,
       """
-        |/** The state of the node. */
-        |var PropertyReceiver.stateDescription by
-        |  Properties.StateDescription
-        |
-        |/** The items of the list. */
-        |val <T> List<T>.selected by
-        |  SelectedItems(1)
+      |/** The state of the node. */
+      |var PropertyReceiver.stateDescription by
+      |  Properties.StateDescription
+      |
+      |/** The items of the list. */
+      |val <T> List<T>.selected by
+      |  SelectedItems(1)
       """.trimMargin(),
     )
 
