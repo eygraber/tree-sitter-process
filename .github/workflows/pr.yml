@@ -56,7 +56,7 @@ jobs:
           gradle-version: wrapper
 
       - name: Run detekt
-        run: ./gradlew detektAll
+        run: ./gradlew detektMain detektTest
 
   ktlint:
     runs-on: ubuntu-latest
