@@ -1,0 +1,71 @@
+@file:Suppress("unused")
+
+package com.example.shapes
+
+import kotlin.math.PI
+import kotlin.math.sqrt as root
+
+typealias Names = Map<String, List<Shape>>
+
+/** A shape with an area. */
+sealed interface Shape {
+  val area: Double
+
+  data class Circle(val radius: Double) : Shape {
+    override val area: Double get() = PI * radius * radius
+  }
+
+  data object Empty : Shape {
+    override val area = 0.0
+  }
+}
+
+enum class Color(val code: Int) {
+  Red(code = 0xFF0000),
+  Blue(code = 0x0000FF),
+  ;
+
+  fun isDark(): Boolean = code < 0x808080
+}
+
+@JvmInline
+value class Id(val value: String)
+
+abstract class Repository<T : Any>(private val source: suspend () -> List<T>) {
+  private val items by lazy { mutableListOf<T>() }
+
+  protected abstract fun key(item: T): Id
+
+  suspend fun load(limit: Int = 10): Result<Int> = runCatching {
+    items += source().take(limit)
+    items.size
+  }
+
+  companion object {
+    const val NAME = "repository"
+  }
+}
+
+fun describe(shape: Shape): String = when(shape) {
+  is Shape.Circle -> "circle of ${"%.2f".format(shape.area)} and $shape"
+  Shape.Empty -> "empty"
+}
+
+inline fun <reified T> List<*>.only(): List<T> {
+  val found = mutableListOf<T>()
+  for(item in this) {
+    if(item is T) found.add(item) else continue
+  }
+  return found
+}
+
+private fun distance(x: Double, y: Double): Double {
+  val square = x * x + y * y
+  return root(square).takeIf { !it.isNaN() } ?: 0.0
+}
+
+class Listener {
+  private val callback = object : Runnable {
+    override fun run() = println("run")
+  }
+}

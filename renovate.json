@@ -1,0 +1,141 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "gradle",
+    "gradle-wrapper",
+    "github-actions",
+    "custom.regex"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "prHourlyLimit": 3,
+  "customDatasources": {
+    "zig": {
+      "defaultRegistryUrlTemplate": "https://ziglang.org/download/index.json",
+      "transformTemplates": [
+        "{\"releases\": [$each($sift($, function($release, $version) { $version != \"master\" }), function($release, $version) { {\"version\": $version, \"releaseTimestamp\": $release.date} })]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "tree-sitter",
+      "managerFilePatterns": [
+        "/^native/sources\\.properties$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)tree-sitter\\.version=(?<currentValue>\\S+)\\ntree-sitter\\.commit=(?<currentDigest>[a-f0-9]{40})"
+      ],
+      "depNameTemplate": "tree-sitter",
+      "packageNameTemplate": "tree-sitter/tree-sitter",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "tree-sitter-java",
+      "managerFilePatterns": [
+        "/^native/sources\\.properties$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)tree-sitter-java\\.version=(?<currentValue>\\S+)\\ntree-sitter-java\\.commit=(?<currentDigest>[a-f0-9]{40})"
+      ],
+      "depNameTemplate": "tree-sitter-java",
+      "packageNameTemplate": "tree-sitter/tree-sitter-java",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "tree-sitter-kotlin, whose releases do not have its newest fixes",
+      "managerFilePatterns": [
+        "/^native/sources\\.properties$/"
+      ],
+      "matchStrings": [
+        "tree-sitter-kotlin\\.commit=(?<currentDigest>[a-f0-9]{40})"
+      ],
+      "depNameTemplate": "tree-sitter-kotlin",
+      "packageNameTemplate": "https://github.com/fwcd/tree-sitter-kotlin",
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
+      "description": "Zig",
+      "managerFilePatterns": [
+        "/^native/sources\\.properties$/"
+      ],
+      "matchStrings": [
+        "zig\\.version=(?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "zig",
+      "datasourceTemplate": "custom.zig",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Merge each update when the checks pass",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "A new version starts a release, so take none on its first days",
+      "matchDepNames": [
+        "tree-sitter",
+        "tree-sitter-java"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Each commit starts a release, so take one at most each week",
+      "matchDepNames": [
+        "tree-sitter-kotlin"
+      ],
+      "schedule": [
+        "* 0-5 * * 1"
+      ]
+    },
+    {
+      "groupName": "gradle-conventions",
+      "matchPackageNames": [
+        "com.eygraber.conventions{/,}**"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2/"
+      ]
+    },
+    {
+      "groupName": "gradle-develocity-plugin",
+      "matchPackageNames": [
+        "com.gradle.develocity{/,}**"
+      ],
+      "registryUrls": [
+        "https://plugins.gradle.org/m2"
+      ]
+    },
+    {
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2/",
+        "https://dl.google.com/dl/android/maven2/",
+        "https://plugins.gradle.org/m2"
+      ]
+    }
+  ]
+}

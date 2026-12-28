@@ -1,0 +1,36 @@
+package com.example.shapes;
+
+import java.util.List;
+import java.util.function.Function;
+
+public final class Common<T extends Comparable<T>> {
+  private final List<T> items;
+
+  public Common(List<T> items) {
+    this.items = items;
+  }
+
+  @SafeVarargs
+  public static <E extends Comparable<E>> Common<E> of(E... items) {
+    return new Common<>(List.of(items));
+  }
+
+  public <R> List<R> map(Function<? super T, ? extends R> transform) {
+    return items.stream().<R>map(item -> transform.apply(item)).toList();
+  }
+
+  interface Shape {
+    double area();
+  }
+
+  record Circle(double radius) implements Shape {
+    @Override
+    public double area() {
+      return Math.PI * radius * radius;
+    }
+  }
+
+  enum Color {
+    RED, BLUE
+  }
+}
