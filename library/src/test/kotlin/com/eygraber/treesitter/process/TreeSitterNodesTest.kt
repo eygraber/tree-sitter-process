@@ -67,5 +67,10 @@ class TreeSitterNodesTest {
     field: Int,
     end: Int,
     subtreeSize: Int,
-  ): ByteBuffer = putShort(kind.toShort()).put(field.toByte()).put(1).putInt(0).putInt(end).putInt(subtreeSize)
+  ): ByteBuffer = putShort(kind.toShort())
+    .put(field.toByte())
+    .put(1)
+    .putInt(0)
+    .putInt(end)
+    .putInt(subtreeSize)
 }

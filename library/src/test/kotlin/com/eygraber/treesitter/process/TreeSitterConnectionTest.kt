@@ -62,7 +62,7 @@ class TreeSitterConnectionTest {
       process.commands.write(byteArrayOf(0x42, 0, 0, 0, 0))
       process.commands.flush()
 
-      assertNotEquals(0, process.exitCode())
+      assertNotEquals(illegal = 0, actual = process.exitCode())
     }
   }
 
