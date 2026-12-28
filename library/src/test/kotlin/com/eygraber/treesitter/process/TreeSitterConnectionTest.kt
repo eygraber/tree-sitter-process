@@ -59,6 +59,9 @@ class TreeSitterConnectionTest {
   @Test
   fun `the process ends after a command that it does not know`() {
     process().use { process ->
+      // This reads the hello. On Windows, the process cannot end before that, because the pipe is too small for it.
+      process.parse(TreeSitterGrammar.Java, "class A {}")
+
       process.commands.write(byteArrayOf(0x42, 0, 0, 0, 0))
       process.commands.flush()
 

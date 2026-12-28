@@ -73,12 +73,12 @@ has the commits. The build checks the signature of the Zig compiler that it down
 
 The build downloads Zig and the sources with Git, so it needs no C compiler on the machine.
 
-| Command                                       | What it checks                              |
-|-----------------------------------------------|---------------------------------------------|
-| `./gradlew :library:test`                     | The library with the natives of the machine |
-| `./gradlew assemble`                          | The natives of each platform compile        |
-| `./gradlew -p build-logic test`               | The build logic                             |
-| `./gradlew detektAll && ./format --no-format` | The style                                   |
+| Command                                                   | What it checks                              |
+|-----------------------------------------------------------|---------------------------------------------|
+| `./gradlew :library:test`                                 | The library with the natives of the machine |
+| `./gradlew assemble`                                      | The natives of each platform compile        |
+| `./gradlew -p build-logic test`                           | The build logic                             |
+| `./gradlew detektMain detektTest && ./format --no-format` | The style                                   |
 
 The checks of a pull request run the tests with the natives on Linux, macOS, and Windows, on arm64 and x64.
 

@@ -20,7 +20,8 @@ A command has at most 16 MiB.
 
 ## Hello
 
-The process sends one frame of the type `0x81` before the first command.
+The process sends one frame of the type `0x81` before it reads the first command. Read it before you send a command. It
+can be larger than the buffer of a pipe, and the process then waits until you read it.
 
 | Field             | Type     |
 |-------------------|----------|

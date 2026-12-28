@@ -1,0 +1,33 @@
+name: Release a source update
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - native/sources.properties
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Start a release if a commit of tree-sitter or of a grammar changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          commits() { sed -n 's/^\(.*\)\.commit=/\1 /p' | sort; }
+          old=$(git show "$BEFORE:native/sources.properties" | commits)
+          new=$(commits < native/sources.properties)
+          if [ -z "$new" ]; then echo "native/sources.properties names no commit"; exit 1; fi
+          if [ "$old" = "$new" ]; then echo "Each source stays at its commit"; exit 0; fi
+          diff <(echo "$old") <(echo "$new") || true
+          gh workflow run publish_release.yml --ref master
